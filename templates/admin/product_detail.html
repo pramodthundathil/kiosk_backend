@@ -217,7 +217,7 @@
                                     <a href="{% url 'admin_product_detail' v.id %}" style="color: inherit; text-decoration: underline;">{{ v.name }}</a>
                                 </td>
                                 <td style="padding: 0.75rem; color: var(--text-secondary); font-family: monospace;">{{ v.sku|default:"-" }}</td>
-                                <td style="padding: 0.75rem; color: var(--text-secondary);">{{ v.sub_category.name|default:v.category.name|default:"-" }}</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">{% firstof v.sub_category.name v.category.name "-" %}</td>
                                 <td style="padding: 0.75rem; font-weight: 600;">₹{{ v.price }}</td>
                                 <td style="padding: 0.75rem;">{{ v.stock }} units</td>
                                 <td style="padding: 0.75rem;">
@@ -763,7 +763,7 @@
             <input type="hidden" name="action" value="link_existing_variant">
             <div class="modal-body" style="background: #ffffff; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">
-                    Select an existing product from <strong>{{ product.sub_category.name|default:product.category.name|default:"the catalog" }}</strong> to link it as a child variant of <strong>{{ product.name }}</strong>.
+                    Select an existing product from <strong>{% firstof product.sub_category.name product.category.name "the catalog" %}</strong> to link it as a child variant of <strong>{{ product.name }}</strong>.
                 </p>
                 <div>
                     <label style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem;">Select Product *</label>
